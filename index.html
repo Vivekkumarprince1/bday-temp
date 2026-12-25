@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Aashika</title>
+    <meta
+      name="description"
+      content="A cinematic birthday surprise website crafted for Aashika."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-glow glow-left"></div>
+    <div class="page-glow glow-right"></div>
+    <div class="floating-hearts" aria-hidden="true"></div>
+
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">
+      <span class="music-toggle__icon">♪</span>
+      <span class="music-toggle__label">Music On</span>
+    </button>
+
+    <main>
+
+        <section class="surprise-scene scene scene--full" id="surprise">
+        <canvas id="surpriseCanvas" aria-hidden="true"></canvas>
+        <canvas id="surpriseMessageCanvas" aria-hidden="true"></canvas>
+        <div class="surprise-scene__sky" aria-hidden="true">
+          <span class="star star--one"></span>
+          <span class="star star--two"></span>
+          <span class="star star--three"></span>
+          <span class="star star--four"></span>
+          <span class="star star--five"></span>
+          <div class="moon">
+            <div class="moon__crater moon__crater--one"></div>
+            <div class="moon__crater moon__crater--two"></div>
+            <div class="moon__crater moon__crater--three"></div>
+          </div>
+        </div>
+        <div class="surprise-scene__content reveal" data-reveal="scale">
+          <div class="surprise-scene__prompt" id="surprisePrompt">
+            <p class="eyebrow">One more surprise</p>
+            <h2>Open the Midnight Gift</h2>
+            <p class="surprise-scene__intro">
+            A little moonlit moment by the sea. Tap the gift and watch the sky celebrate you.
+            </p>
+          </div>
+
+          <div class="gift-stage" id="giftStage">
+            <button class="giftbox" id="giftBox" type="button" aria-label="Open the birthday gift">
+              <span class="giftbox__lid">
+                <span class="giftbox__bow"></span>
+              </span>
+              <span class="giftbox__box"></span>
+              <span class="giftbox__label">Click Me</span>
+            </button>
+
+            <div class="birthday-cake" id="birthdayCake" aria-hidden="true">
+              <div class="birthday-cake__plate"></div>
+              <div class="birthday-cake__tier birthday-cake__tier--bottom"></div>
+              <div class="birthday-cake__tier birthday-cake__tier--middle"></div>
+              <div class="birthday-cake__tier birthday-cake__tier--top"></div>
+              <div class="birthday-cake__icing birthday-cake__icing--bottom"></div>
+              <div class="birthday-cake__icing birthday-cake__icing--middle"></div>
+              <div class="birthday-cake__icing birthday-cake__icing--top"></div>
+              <div class="birthday-cake__candles">
+                <span class="birthday-cake__candle"><i></i></span>
+                <span class="birthday-cake__candle"><i></i></span>
+                <span class="birthday-cake__candle"><i></i></span>
+              </div>
+            </div>
+
+            <div class="surprise-title" id="surpriseTitle" aria-live="polite">
+              <div class="surprise-title__row">
+                <span>H</span>
+                <span>a</span>
+                <span>p</span>
+                <span>p</span>
+                <span>y</span>
+              </div>
+              <div class="surprise-title__row">
+                <span>B</span>
+                <span>i</span>
+                <span>r</span>
+                <span>t</span>
+                <span>h</span>
+                <span>d</span>
+                <span>a</span>
+                <span>y</span>
+              </div>
+              <div class="surprise-title__row surprise-title__row--accent">
+                <span>A</span>
+                <span>a</span>
+                <span>s</span>
+                <span>h</span>
+                <span>i</span>
+                <span>k</span>
+                <span>a</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="surprise-scene__shore" aria-hidden="true">
+          <div class="sea"></div>
+          <div class="beach"></div>
+          <div class="shore-glow"></div>
+          <div class="couple-silhouette">
+            <span class="person person--one"></span>
+            <span class="person person--two"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="letter-section scene" id="letter">
+        <div class="section-heading reveal" data-reveal="fade">
+          <p class="eyebrow">A note from the heart</p>
+          <h2>Your Birthday Letter</h2>
+        </div>
+        <div class="letter-card reveal" data-reveal="rise">
+          <div class="letter-card__ornament letter-card__ornament--left" aria-hidden="true"></div>
+          <div class="letter-card__ornament letter-card__ornament--right" aria-hidden="true"></div>
+          <div class="letter-card__seal">For Aashika</div>
+          <p class="letter-card__greeting">My dearest Aashika,</p>
+          <div class="typed-letter" id="typedLetter" aria-live="polite"></div>
+          <div class="letter-card__footer">
+            <span class="letter-card__divider"></span>
+            <p class="letter-card__signature">With all my love, always</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section scene" id="gallery">
+        <div class="section-heading reveal" data-reveal="fade">
+          <p class="eyebrow">Fragments of a beautiful story</p>
+          <h2>Memory Gallery</h2>
+        </div>
+        <div class="gallery-grid gallery-grid--hex">
+          <article class="memory-card memory-card--hex reveal" data-reveal="rise">
+            <figure class="memory-card__frame memory-card__frame--hex memory-card__frame--rose">
+              <img src="images/aashika-01.jpeg" alt="Aashika in a blue saree with golden jewelry" loading="lazy" />
+            </figure>
+            <p class="memory-card__caption">Grace, glow, and a smile that stays in the heart.</p>
+          </article>
+          <article class="memory-card memory-card--hex reveal" data-reveal="rise">
+            <figure class="memory-card__frame memory-card__frame--hex memory-card__frame--lavender">
+              <img src="images/aashika-02.jpeg" alt="Aashika outdoors in a pink outfit" loading="lazy" />
+            </figure>
+            <p class="memory-card__caption">Soft light, quiet beauty, and a moment worth keeping forever.</p>
+          </article>
+          <article class="memory-card memory-card--hex reveal" data-reveal="rise">
+            <figure class="memory-card__frame memory-card__frame--hex memory-card__frame--gold">
+              <img src="images/aashika-03.jpeg" alt="Aashika in a light elegant outfit outdoors" loading="lazy" />
+            </figure>
+            <p class="memory-card__caption">The world genuinely looks brighter with you in it.</p>
+          </article>
+          <article class="memory-card memory-card--hex reveal" data-reveal="rise">
+            <figure class="memory-card__frame memory-card__frame--hex memory-card__frame--blush">
+              <img src="images/aashika-04.jpeg" alt="Aashika at an indoor celebration in warm colors" loading="lazy" />
+            </figure>
+            <p class="memory-card__caption">Every version of you feels elegant, radiant, and unforgettable.</p>
+          </article>
+          <article class="memory-card memory-card--hex reveal" data-reveal="rise">
+            <figure class="memory-card__frame memory-card__frame--hex memory-card__frame--night">
+              <img src="images/aashika-05.jpeg" alt="Aashika portrait with chandelier earrings" loading="lazy" />
+            </figure>
+            <p class="memory-card__caption">Some eyes carry calm, warmth, and a whole story without a word.</p>
+          </article>
+          <article class="memory-card memory-card--hex reveal" data-reveal="rise">
+            <figure class="memory-card__frame memory-card__frame--hex memory-card__frame--garden">
+              <img src="images/aashika-06.jpeg" alt="Aashika standing before red ribbons and trees" loading="lazy" />
+            </figure>
+            <p class="memory-card__caption">Beautiful in every frame, but even more beautiful in real life.</p>
+          </article>
+          <article class="memory-card memory-card--hex reveal" data-reveal="rise">
+            <figure class="memory-card__frame memory-card__frame--hex memory-card__frame--dreamy">
+              <img src="images/aashika-07.jpeg" alt="Aashika smiling softly in a close portrait" loading="lazy" />
+            </figure>
+            <p class="memory-card__caption">A soft smile, a gentle glow, and a moment that feels timeless.</p>
+          </article>
+          <article class="memory-card memory-card--hex reveal" data-reveal="rise">
+            <figure class="memory-card__frame memory-card__frame--hex memory-card__frame--rose memory-card__frame--echo">
+              <img src="images/aashika-08.jpeg" alt="Aashika looking back outdoors in soft evening light" loading="lazy" />
+            </figure>
+            <p class="memory-card__caption">One more frame for the same effortless charm and calm presence.</p>
+          </article>
+          <div class="gallery-grid__shadow" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="cinematic-section scene" id="story">
+        <div class="section-heading reveal" data-reveal="fade">
+          <p class="eyebrow">Scroll through the feeling</p>
+          <h2>A Cinematic Birthday Story</h2>
+        </div>
+
+        <div class="story-panel story-panel--left reveal" data-reveal="slide-left">
+          <figure class="story-panel__media story-panel__media--frame">
+            <img
+              class="story-panel__image"
+              src="images/aashika-03.jpeg"
+              alt="Aashika in an elegant light outfit outdoors"
+              loading="lazy"
+              data-parallax="0.08"
+            />
+          </figure>
+          <div class="story-panel__copy">
+            <p class="story-panel__tag">Scene One</p>
+            <h3>Soft beginnings</h3>
+            <p>
+              Like the gentlest sunrise, you bring calm, beauty, and warmth to every space you enter.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-panel story-panel--right reveal" data-reveal="slide-right">
+          <div class="story-panel__copy">
+            <p class="story-panel__tag">Scene Two</p>
+            <h3>Moments that stay</h3>
+            <p>
+              Some memories do not fade. They stay glowing in the heart, quietly becoming part of who we are.
+            </p>
+          </div>
+          <figure class="story-panel__media story-panel__media--frame">
+            <img
+              class="story-panel__image"
+              src="images/aashika-02.jpeg"
+              alt="Aashika standing near red ribbons and trees"
+              loading="lazy"
+              data-parallax="0.1"
+            />
+          </figure>
+        </div>
+
+        <div class="story-panel story-panel--left reveal" data-reveal="slide-left">
+          <figure class="story-panel__media story-panel__media--frame">
+            <img
+              class="story-panel__image"
+              src="images/aashika-05.jpeg"
+              alt="Aashika smiling softly in a close portrait"
+              loading="lazy"
+              data-parallax="0.12"
+            />
+          </figure>
+          <div class="story-panel__copy">
+            <p class="story-panel__tag">Scene Three</p>
+            <h3>For the girl who shines</h3>
+            <p>
+              This page is only a small reflection of what you deserve: something soft, magical, and full of light.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      
+
+      <section class="finale scene scene--full" id="finale">
+        <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+        <div class="finale__content reveal" data-reveal="rise">
+          <p class="eyebrow">The final surprise</p>
+          <h2>Thank you for being you <span aria-hidden="true">❤️</span></h2>
+          <p class="finale__subtext">Happy Birthday Once Again Aashika <span aria-hidden="true">🎉</span></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
